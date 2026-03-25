@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Interview Preparation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Interview Prep System</h1>
+      <p>Practice. Analyze. Improve.</p>
+    </header>
+    <!-- 0. STUDENT DETAILS SCREEN -->
+    <main id="student-screen" class="screen">
+      <div class="selection-panel">
+        <h2 style="margin-bottom: 2rem; text-align: center;">Candidate Details</h2>
+        <form id="student-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="input-group">
+            <label for="student-name">Full Name</label>
+            <input type="text" id="student-name" required placeholder="e.g. John Doe" class="form-input">
+          </div>
+          <div class="input-group">
+            <label for="student-college">College / University</label>
+            <input type="text" id="student-college" required placeholder="e.g. ABC Institute" class="form-input">
+          </div>
+          <div class="input-group">
+            <label for="student-regno">Registration Number</label>
+            <input type="text" id="student-regno" required placeholder="e.g. 21BCE1234" class="form-input">
+          </div>
+          <div class="input-group">
+            <label for="student-mobile">Mobile Number</label>
+            <input type="tel" id="student-mobile" required placeholder="e.g. 9876543210" class="form-input" pattern="[0-9]{10}">
+          </div>
+          <button type="submit" class="btn start-session-btn" style="margin-top: 1rem;">Proceed to Setup</button>
+          <button type="button" id="btn-cancel-student" class="btn btn-secondary start-session-btn" style="margin-top: 0.5rem;">Cancel</button>
+        </form>
+      </div>
+    </main>
+
+    <!-- 1. DASHBOARD SCREEN -->
+    <main id="dashboard-screen" class="screen active">
+      <div class="dashboard-actions">
+        <button id="btn-start-new" class="btn">Start Interview</button>
+      </div>
+
+      <div class="stats-grid single-stat">
+        <div class="stat-card prominent-card">
+          <h3>Total Candidates Attended</h3>
+          <div id="stat-total-candidates" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="candidates-section">
+        <h2 style="margin-top: 3rem; margin-bottom: 1.5rem; font-size: 1.5rem;">Leaderboard</h2>
+        <div id="candidates-grid" class="leaderboard-list">
+          <!-- Populated by JS -->
+          <div class="empty-state">No candidates evaluated yet.</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 2. START INTERVIEW SCREEN -->
+    <main id="setup-screen" class="screen">
+      <div class="selection-panel">
+        <div class="selection-group">
+          <label>Select Category</label>
+          <div class="options-row" id="category-selector">
+            <button class="option-btn selected" data-value="HR">HR</button>
+            <button class="option-btn" data-value="Technical">Technical</button>
+            <button class="option-btn" data-value="Situational">Situational</button>
+          </div>
+        </div>
+
+        <div class="selection-group">
+          <label>Select Difficulty</label>
+          <div class="options-row" id="difficulty-selector">
+            <button class="option-btn selected" data-value="Easy">Easy</button>
+            <button class="option-btn" data-value="Medium">Medium</button>
+            <button class="option-btn" data-value="Hard">Hard</button>
+          </div>
+        </div>
+
+        <button id="btn-begin-session" class="btn start-session-btn">Start Session</button>
+        <button id="btn-cancel-setup" class="btn btn-secondary start-session-btn" style="margin-top: 1rem;">Back to Dashboard</button>
+      </div>
+    </main>
+
+    <!-- 3. INTERVIEW SESSION SCREEN -->
+    <main id="session-screen" class="screen">
+      <div class="session-header">
+        <div class="labels">
+          <span id="label-category" class="badge hr">HR</span>
+          <span id="label-difficulty" class="badge easy">Easy</span>
+          <span id="label-progress" class="badge" style="margin-left:8px; opacity:0.8;">1 / 5</span>
+        </div>
+        <div class="timer" id="session-timer">00:00</div>
+      </div>
+
+      <div class="question-card">
+        <div id="question-text" class="question-text">Loading question...</div>
+      </div>
+
+      <div class="evaluation-panel">
+        <h3>How well did you answer?</h3>
+        <div class="rating-buttons">
+          <button class="btn btn-success rating-btn" data-score="3">Good</button>
+          <button class="btn btn-warning rating-btn" data-score="2">Average</button>
+          <button class="btn btn-danger rating-btn" data-score="1">Poor</button>
+        </div>
+        
+        <div class="next-btn-container" id="next-container">
+          <button id="btn-next-question" class="btn">Next Question ➔</button>
+        </div>
+      </div>
+    </main>
+    <!-- 4. RESULTS SCREEN -->
+    <main id="result-screen" class="screen">
+      <div class="results-summary">
+        <h2>Session Complete</h2>
+        
+        <div class="candidate-info" id="final-candidate-info" style="display: none;">
+          <!-- Populated by JS -->
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Questions</h3>
+            <div id="res-questions" class="stat-value">5</div>
+          </div>
+          <div class="stat-card">
+            <h3>Avg Score</h3>
+            <div id="res-score" class="stat-value">2.5</div>
+          </div>
+          <div class="stat-card">
+            <h3>Avg Time (s)</h3>
+            <div id="res-time" class="stat-value">45</div>
+          </div>
+        </div>
+
+        <div id="res-feedback" class="result-feedback">
+          Good job! You are improving steadily.
+        </div>
+        <div id="res-time-feedback" class="result-feedback" style="margin-top:1rem; background:rgba(79, 124, 255, 0.1); border-color:rgba(79, 124, 255, 0.3); color: var(--primary);">
+          Good response time.
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-play-again" class="btn">Start New Session</button>
+          <button id="btn-go-dashboard" class="btn btn-secondary">Back to Dashboard</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 5. CANDIDATE DETAIL SCREEN -->
+    <main id="candidate-detail-screen" class="screen">
+      <div class="results-summary" style="max-width: 900px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <h2 style="margin: 0; text-align: left;">Candidate Evaluation</h2>
+          <button id="btn-detail-back" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Back</button>
+        </div>
+        
+        <div class="candidate-info" id="detail-candidate-info">
+          <!-- Populated by JS -->
+        </div>
+        
+        <div class="stats-grid" id="detail-stats-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="detail-feedback" class="result-feedback">
+          <!-- Populated by JS -->
+        </div>
+
+        <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-size: 1.2rem; color: var(--primary); text-align: left;">Question Breakdown</h3>
+        <div id="detail-questions" class="questions-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
